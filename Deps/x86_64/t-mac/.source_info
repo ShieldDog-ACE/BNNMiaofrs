@@ -1,0 +1,4 @@
+repo=https://github.com/microsoft/T-MAC
+commit=b7dd3dc51e69f7ebf25d6c1176f8824b2266eced
+branch=main
+downloaded_kind=source+docs (large media/asset binaries and vendored third_party skipped; see transcript)

@@ -1,0 +1,4 @@
+repo=https://github.com/google/flatbuffers
+commit=9e7e8cbe9f675123dd41b7c62868acad39188cae
+version=1.11.0
+note=本地源码快照；版本号取自 include/flatbuffers/base.h

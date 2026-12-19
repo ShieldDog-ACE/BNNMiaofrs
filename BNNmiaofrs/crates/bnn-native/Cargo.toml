@@ -1,0 +1,11 @@
+[package]
+name = "bnn-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "AI-BNN 推理框架（C/汇编 CPU 内核）的 Rust 绑定与内核注册"
+build = "build.rs"
+
+[dependencies]
+bnn-core = { path = "../bnn-core" }

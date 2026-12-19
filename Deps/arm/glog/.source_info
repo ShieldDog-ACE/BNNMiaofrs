@@ -1,0 +1,4 @@
+repo=https://github.com/google/glog
+commit=96a2f23dca4cc7180821ca5f32e526314395d26a
+version=0.4.0
+note=本地源码快照；版本号取自 CMakeLists.txt (project(glog VERSION 0.4.0))

@@ -1,0 +1,18 @@
+[package]
+name = "bnn-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Rust CLI for the pure-CPU BNN calling layer"
+
+[[bin]]
+name = "bnn"
+path = "src/main.rs"
+
+[dependencies]
+bnn-core = { path = "../bnn-core" }
+
+bnn-native = { path = "../bnn-native" }
+bnn-llm = { path = "../bnn-llm" }
+bnn-train = { path = "../bnn-train" }

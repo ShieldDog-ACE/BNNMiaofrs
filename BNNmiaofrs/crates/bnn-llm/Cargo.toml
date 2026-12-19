@@ -1,0 +1,9 @@
+[package]
+name = "bnn-llm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "BitNet b1.58-2B-4T inference bindings + LLaMA-3 BPE tokenizer (Rust orchestration, C kernel)"
+
+[dependencies]

@@ -1,0 +1,9 @@
+# build outputs
+BNNmiaofrs/target/
+BNNmiaofrs/InferenceFramework/build/
+BNNmiaofrs/TrainingFramework/build/
+BNNmiaofrs/InferenceFramework/build32/
+Deps/x86_64/dabnn/build-x86/
+Deps/x86_64/larq-compute-engine/build-probe/
+*.o
+*.a

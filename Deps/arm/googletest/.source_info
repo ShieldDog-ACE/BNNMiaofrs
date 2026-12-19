@@ -1,0 +1,4 @@
+repo=https://github.com/google/googletest
+commit=fcf5529f043a9f445af921815a8013577a69ed75
+version=1.18.0
+note=本地源码快照；版本号取自 CMakeLists.txt
