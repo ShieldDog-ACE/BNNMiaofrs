@@ -165,7 +165,7 @@ Rust 侧 `bnn_core::ffi::register_kernel(KernelAbi{...})` 注入这 4 个函数�
 ## 5. 构建、测试、基准
 
 ```bash
-cd BNNmiaofrs/InferenceFramework
+cd BNNmiaoFrs/InferenceFramework
 
 make            # libbnn_infer.a + 三个测试 + 基准
 make test       # test_kernel / test_layers / test_model

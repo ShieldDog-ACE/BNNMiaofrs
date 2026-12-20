@@ -194,14 +194,14 @@ T-MAC（低比特 LUT GEMM 库）与 larq-compute-engine（TFLite 二值算子�
 需要：Linux、GCC（C11）、Rust 工具链。
 
 ```bash
-cd BNNmiaofrs
+cd BNNmiaoFrs
 cargo build --release          # build.rs 自动 make C 内核；产物 target/release/bnn
 ```
 
 仅 C 内核与测试：
 
 ```bash
-cd BNNmiaofrs/InferenceFramework
+cd BNNmiaoFrs/InferenceFramework
 make && make test              # 全套 C 测试
 make ARCH32=1 BUILD=build32    # i686 编译检查（需 gcc -m32）
 ```
@@ -265,7 +265,7 @@ cargo run --release -p bnn-cli --example ppl -- \
 ```
 BNNMiaofrs/                   本仓库
 ├── README.md                 本文件（中 / 英）
-├── BNNmiaofrs/               自研框架代码
+├── BNNmiaoFrs/               自研框架代码
 │   ├── InferenceFramework/   C11 推理内核（二值 + 三值 + BitNet LLM）
 │   ├── TrainingFramework/    C11 早期实验训练代码（仅全连接小网络；非 LLM 训练）
 │   ├── crates/               Rust：bnn-core / bnn-native / bnn-llm / bnn-train / bnn-cli
@@ -282,7 +282,7 @@ BNNMiaofrs/                   本仓库
 
 ## 许可证
 
-Apache-2.0 OR MIT（见 `BNNmiaofrs/Cargo.toml`）。
+Apache-2.0 OR MIT（见 `BNNmiaoFrs/Cargo.toml`）。
 
 </details>
 
@@ -467,14 +467,14 @@ T-MAC (a low-bit LUT GEMM library) and larq-compute-engine (a TFLite binary oper
 Requires: Linux, GCC (C11), Rust toolchain.
 
 ```bash
-cd BNNmiaofrs
+cd BNNmiaoFrs
 cargo build --release          # build.rs builds the C kernel automatically; binary at target/release/bnn
 ```
 
 C kernel and tests only:
 
 ```bash
-cd BNNmiaofrs/InferenceFramework
+cd BNNmiaoFrs/InferenceFramework
 make && make test              # full C test suite
 make ARCH32=1 BUILD=build32    # i686 compile check (requires gcc -m32)
 ```
@@ -538,7 +538,7 @@ cargo run --release -p bnn-cli --example ppl -- \
 ```
 BNNMiaofrs/                   this repository
 ├── README.md                 this file (CN / EN)
-├── BNNmiaofrs/               first-party framework code
+├── BNNmiaoFrs/               first-party framework code
 │   ├── InferenceFramework/   C11 inference kernel (binary + ternary + BitNet LLM)
 │   ├── TrainingFramework/    C11 early experimental training code (small fully-connected networks only; not LLM training)
 │   ├── crates/               Rust: bnn-core / bnn-native / bnn-llm / bnn-train / bnn-cli
@@ -555,6 +555,6 @@ BNNMiaofrs/                   this repository
 
 ## License
 
-Apache-2.0 OR MIT (see `BNNmiaofrs/Cargo.toml`).
+Apache-2.0 OR MIT (see `BNNmiaoFrs/Cargo.toml`).
 
 </details>

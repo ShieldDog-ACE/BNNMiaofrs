@@ -50,7 +50,7 @@ loss   = 交叉熵(softmax(logits), y)
 ## 3. 构建与测试
 
 ```bash
-cd BNNmiaofrs/TrainingFramework
+cd BNNmiaoFrs/TrainingFramework
 make test          # 梯度校验 + 端到端训练
 make ARCH32=1      # i686 编译（本机 32 位运行库损坏，仅能验证编译）
 make ARM=1         # 需 aarch64-linux-gnu-gcc

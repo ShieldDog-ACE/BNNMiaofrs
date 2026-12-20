@@ -5,7 +5,7 @@
 //! ```text
 //! AI-BNN/
 //!   AI-BNN任务书/  —— 需求、设计、评测报告
-//!   BNNmiaofrs/    —— 自研 C 内核（InferenceFramework / TrainingFramework）+ Rust 调用层（crates/）
+//!   BNNmiaoFrs/    —— 自研 C 内核（InferenceFramework / TrainingFramework）+ Rust 调用层（crates/）
 //!   Deps/          —— 第三方库 / 模型 / 数据集
 //! ```
 //!
