@@ -1,0 +1,2 @@
+# 第三方依赖库源码（vendor）不计入 GitHub 语言统计
+Deps/** linguist-vendored
