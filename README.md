@@ -27,10 +27,10 @@
 
 ## 这是什么
 
-BNNMiaofrs 是一个面向 1-bit / 1.58-bit 神经网络的**纯 CPU** 推理与训练框架：
+BNNMiaofrs 是一个面向 1-bit / 1.58-bit 神经网络的**纯 CPU** 推理与训练框架：推理覆盖二值网络与 BitNet b1.58 LLM；训练仅覆盖全连接二值（1-bit）网络，**不包含 Transformer / 1.58-bit LLM 或卷积网络的训练**。
 
 - **`InferenceFramework/`** — C11 推理内核：二值内核 5 条路径（AVX2 > SSSE3 > POPCNT / i686 SSE2 / ARM NEON / 标量），外加三值（1.58-bit）内核与 BitNet 2B-4T 端到端 LLM 推理
-- **`TrainingFramework/`** — C11 训练内核：STE、BatchNorm、Adam / SGD，MNIST 实测 95.32%（导出模型 73 KB）
+- **`TrainingFramework/`** — C11 训练内核：STE、BatchNorm、Adam / SGD，仅全连接二值网络（合成集 / MNIST，实测 95.32%，导出模型 73 KB）；不含卷积与 LLM 训练
 - **`crates/`** — Rust 调用层与 CLI（`bnn`）：分词、采样、编排、命令行
 - 硬约束：纯 CPU、仅 C/C++/Rust/汇编、x86_64 + ARM、第三方库放 `Deps/` 一个环境一个文件夹、调用层零 Python
 
@@ -267,7 +267,7 @@ BNNMiaofrs/                   本仓库
 ├── README.md                 本文件（中 / 英）
 ├── BNNmiaofrs/               自研框架代码
 │   ├── InferenceFramework/   C11 推理内核（二值 + 三值 + BitNet LLM）
-│   ├── TrainingFramework/    C11 训练内核（STE / BN / Adam / SGD）
+│   ├── TrainingFramework/    C11 训练内核（仅全连接 BNN；STE / BN / Adam / SGD）
 │   ├── crates/               Rust：bnn-core / bnn-native / bnn-llm / bnn-train / bnn-cli
 │   └── Cargo.toml
 └── Deps/                     第三方依赖库源码（x86_64/、arm/ 一环境一文件夹；模型与数据集需自备）
@@ -300,10 +300,10 @@ Apache-2.0 OR MIT（见 `BNNmiaofrs/Cargo.toml`）。
 
 ## What Is This
 
-BNNMiaofrs is a **pure-CPU** inference and training framework for 1-bit / 1.58-bit neural networks:
+BNNMiaofrs is a **pure-CPU** framework for 1-bit / 1.58-bit neural networks: inference covers binary networks and the BitNet b1.58 LLM; training covers fully-connected binary (1-bit) networks only — **there is no Transformer / 1.58-bit LLM or convolutional-network training**.
 
 - **`InferenceFramework/`** — C11 inference kernel: 5 binary kernel paths (AVX2 > SSSE3 > POPCNT / i686 SSE2 / ARM NEON / scalar), plus a ternary (1.58-bit) kernel and end-to-end BitNet 2B-4T LLM inference
-- **`TrainingFramework/`** — C11 training kernel: STE, BatchNorm, Adam / SGD; 95.32% on MNIST (73 KB exported model)
+- **`TrainingFramework/`** — C11 training kernel: STE, BatchNorm, Adam / SGD; fully-connected binary networks only (synthetic sets / MNIST, 95.32%, 73 KB exported model); no conv or LLM training
 - **`crates/`** — Rust calling layer and CLI (`bnn`): tokenization, sampling, orchestration, command line
 - Hard rules: CPU only, C/C++/Rust/assembly only, x86_64 + ARM, third-party libraries in `Deps/` (one folder per architecture), zero Python in the calling layer
 
@@ -540,7 +540,7 @@ BNNMiaofrs/                   this repository
 ├── README.md                 this file (CN / EN)
 ├── BNNmiaofrs/               first-party framework code
 │   ├── InferenceFramework/   C11 inference kernel (binary + ternary + BitNet LLM)
-│   ├── TrainingFramework/    C11 training kernel (STE / BN / Adam / SGD)
+│   ├── TrainingFramework/    C11 training kernel (fully-connected BNN only; STE / BN / Adam / SGD)
 │   ├── crates/               Rust: bnn-core / bnn-native / bnn-llm / bnn-train / bnn-cli
 │   └── Cargo.toml
 └── Deps/                     third-party dependency sources (x86_64/, arm/: one folder per architecture; models and datasets are not shipped)
