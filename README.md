@@ -20,7 +20,7 @@
 
 ## ⚠️ 使用前必读
 
-- **温馨提醒我们不支持任何 Windows 用户。**
+- **⚠️ 温馨提示：本框架不支持任何 Windows 用户，仅支持 Linux。**
 - **本版本仅提供 CPU 与内存版本**（纯 CPU 推理 + 内存驻留优化），**不提供任何 GPU / CUDA / TPU / NPU 版本**；请使用 Linux（`x86_64` 推荐，`i686` / `aarch64` / `armv7` 走对应内核与交叉编译路径）。
 - **仅支持 BNN 架构模型**：只可加载 1-bit 二值模型（自研 BNN1 / BNN2 容器）与 1.58-bit 三值模型（BitNet b1.58，safetensors 或 `.bnnllm` 离线格式）。**不支持通用模型**——不加载 FP16/BF16 通用 Transformer、CNN 模型，不兼容 GGUF / ONNX / TFLite / PyTorch 等其他框架的权重格式。
 - 之所以不支持 Windows：低内存路径依赖 Linux 的 `mmap` / `madvise` / 透明大页（THP）与物理核亲和，Windows 下没有等价实现。
@@ -293,7 +293,7 @@ Apache-2.0 OR MIT（见 `BNNmiaofrs/Cargo.toml`）。
 
 ## ⚠️ Read This First
 
-- **Friendly reminder: we do not support any Windows users.**
+- **⚠️ Friendly reminder: this framework does not support any Windows users — Linux only.**
 - **This release is CPU-and-memory only** — pure-CPU inference with memory-resident optimisations. There are **no GPU / CUDA / TPU / NPU builds**. Use Linux (`x86_64` recommended; `i686` / `aarch64` / `armv7` use their dedicated kernels and cross-compile paths).
 - **BNN-architecture models only**: the framework only loads 1-bit binary models (its own BNN1 / BNN2 containers) and 1.58-bit ternary models (BitNet b1.58, in safetensors or the `.bnnllm` offline format). **General-purpose models are not supported** — no FP16/BF16 Transformer or CNN weights, and no GGUF / ONNX / TFLite / PyTorch weight formats from other frameworks.
 - Why not Windows: the low-memory path depends on Linux `mmap` / `madvise` / transparent huge pages (THP) and physical-core affinity, which have no equivalent on Windows.
