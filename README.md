@@ -27,10 +27,10 @@
 
 ## 这是什么
 
-BNNMiaofrs 是一个面向 1-bit / 1.58-bit 神经网络的**纯 CPU** 推理与训练框架：推理覆盖二值网络与 BitNet b1.58 LLM；训练仅覆盖全连接二值（1-bit）网络，**不包含 Transformer / 1.58-bit LLM 或卷积网络的训练**。
+BNNMiaofrs 是一个面向 1-bit / 1.58-bit 神经网络的**纯 CPU 推理框架**：加载并运行二值 BNN 与 BitNet b1.58 模型。**不提供 BitNet / Transformer 训练能力**；仓库内 `TrainingFramework/` 只是早期小型全连接二值网络（MNIST 等）的实验代码，不属于通用训练框架。
 
 - **`InferenceFramework/`** — C11 推理内核：二值内核 5 条路径（AVX2 > SSSE3 > POPCNT / i686 SSE2 / ARM NEON / 标量），外加三值（1.58-bit）内核与 BitNet 2B-4T 端到端 LLM 推理
-- **`TrainingFramework/`** — C11 训练内核：STE、BatchNorm、Adam / SGD，仅全连接二值网络（合成集 / MNIST，实测 95.32%，导出模型 73 KB）；不含卷积与 LLM 训练
+- **`TrainingFramework/`** — C11 早期实验代码：STE、BatchNorm、Adam / SGD，仅全连接二值小网络（合成集 / MNIST 实验，95.32%，导出模型 73 KB）；不属于通用训练能力，不支持 Transformer / 1.58-bit LLM 或卷积训练
 - **`crates/`** — Rust 调用层与 CLI（`bnn`）：分词、采样、编排、命令行
 - 硬约束：纯 CPU、仅 C/C++/Rust/汇编、x86_64 + ARM、第三方库放 `Deps/` 一个环境一个文件夹、调用层零 Python
 
@@ -230,7 +230,7 @@ bnn llm-bench --threads 6 --steps 64 --prompt "..." --window 128
 # 内存 / 无泄漏验证
 bnn llm-mem --steps 64 --cycles 3 --trim
 
-# 小型 BNN 训练 + 真实 MNIST
+# 早期实验：小型全连接 BNN 训练 + MNIST（非 LLM 训练）
 bnn mnist --limit 2000
 ```
 
@@ -267,7 +267,7 @@ BNNMiaofrs/                   本仓库
 ├── README.md                 本文件（中 / 英）
 ├── BNNmiaofrs/               自研框架代码
 │   ├── InferenceFramework/   C11 推理内核（二值 + 三值 + BitNet LLM）
-│   ├── TrainingFramework/    C11 训练内核（仅全连接 BNN；STE / BN / Adam / SGD）
+│   ├── TrainingFramework/    C11 早期实验训练代码（仅全连接小网络；非 LLM 训练）
 │   ├── crates/               Rust：bnn-core / bnn-native / bnn-llm / bnn-train / bnn-cli
 │   └── Cargo.toml
 └── Deps/                     第三方依赖库源码（x86_64/、arm/ 一环境一文件夹；模型与数据集需自备）
@@ -300,10 +300,10 @@ Apache-2.0 OR MIT（见 `BNNmiaofrs/Cargo.toml`）。
 
 ## What Is This
 
-BNNMiaofrs is a **pure-CPU** framework for 1-bit / 1.58-bit neural networks: inference covers binary networks and the BitNet b1.58 LLM; training covers fully-connected binary (1-bit) networks only — **there is no Transformer / 1.58-bit LLM or convolutional-network training**.
+BNNMiaofrs is a **pure-CPU inference framework** for 1-bit / 1.58-bit neural networks: it loads and runs binary BNN and BitNet b1.58 models. **It does not provide BitNet / Transformer training**; the bundled `TrainingFramework/` is only early experimental code for small fully-connected binary networks (MNIST etc.), not a general training framework.
 
 - **`InferenceFramework/`** — C11 inference kernel: 5 binary kernel paths (AVX2 > SSSE3 > POPCNT / i686 SSE2 / ARM NEON / scalar), plus a ternary (1.58-bit) kernel and end-to-end BitNet 2B-4T LLM inference
-- **`TrainingFramework/`** — C11 training kernel: STE, BatchNorm, Adam / SGD; fully-connected binary networks only (synthetic sets / MNIST, 95.32%, 73 KB exported model); no conv or LLM training
+- **`TrainingFramework/`** — C11 early experimental code: STE, BatchNorm, Adam / SGD; small fully-connected binary networks only (synthetic sets / MNIST experiment, 95.32%, 73 KB exported model); not a general training capability; no Transformer / 1.58-bit LLM or conv training
 - **`crates/`** — Rust calling layer and CLI (`bnn`): tokenization, sampling, orchestration, command line
 - Hard rules: CPU only, C/C++/Rust/assembly only, x86_64 + ARM, third-party libraries in `Deps/` (one folder per architecture), zero Python in the calling layer
 
@@ -503,7 +503,7 @@ bnn llm-bench --threads 6 --steps 64 --prompt "..." --window 128
 # Memory / leak verification
 bnn llm-mem --steps 64 --cycles 3 --trim
 
-# Small BNN training on real MNIST
+# Early experiment: small fully-connected BNN on real MNIST (not LLM training)
 bnn mnist --limit 2000
 ```
 
@@ -540,7 +540,7 @@ BNNMiaofrs/                   this repository
 ├── README.md                 this file (CN / EN)
 ├── BNNmiaofrs/               first-party framework code
 │   ├── InferenceFramework/   C11 inference kernel (binary + ternary + BitNet LLM)
-│   ├── TrainingFramework/    C11 training kernel (fully-connected BNN only; STE / BN / Adam / SGD)
+│   ├── TrainingFramework/    C11 early experimental training code (small fully-connected networks only; not LLM training)
 │   ├── crates/               Rust: bnn-core / bnn-native / bnn-llm / bnn-train / bnn-cli
 │   └── Cargo.toml
 └── Deps/                     third-party dependency sources (x86_64/, arm/: one folder per architecture; models and datasets are not shipped)
