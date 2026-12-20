@@ -1,6 +1,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/CPU-only-brightgreen" alt="CPU only">
-  <img src="https://img.shields.io/badge/C11%20%2B%20Rust-zero%20Python-blue" alt="C11 + Rust, zero Python">
+  <img src="https://img.shields.io/badge/C11%20%2B%20Rust-blue" alt="C11 + Rust">
   <img src="https://img.shields.io/badge/platform-Linux-informational" alt="Linux">
   <img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-yellow" alt="License">
 </p>
