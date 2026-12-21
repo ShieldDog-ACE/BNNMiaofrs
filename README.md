@@ -5,7 +5,7 @@
   <img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-yellow" alt="License">
 </p>
 
-# BNNmiaoFrss · 纯 CPU 二值神经网络推理框架
+# BNNmiaoFrs · 纯 CPU 二值神经网络推理框架
 
 > 在普通 x86 / ARM CPU 上，用 C11 内核 + Rust 调用层跑通 **BitNet b1.58-2B-4T** 三值 LLM。
 > 纯 CPU · 纯内存 · 零 Python · 零 GPU。
@@ -27,7 +27,7 @@
 
 ## 这是什么
 
-BNNmiaoFrss 是一个面向 1-bit / 1.58-bit 神经网络的**纯 CPU 推理框架**：加载并运行二值 BNN 与 BitNet b1.58 模型。**不提供 BitNet / Transformer 训练能力**；仓库内 `TrainingFramework/` 只是早期小型全连接二值网络（MNIST 等）的实验代码，不属于通用训练框架。
+BNNmiaoFrs 是一个面向 1-bit / 1.58-bit 神经网络的**纯 CPU 推理框架**：加载并运行二值 BNN 与 BitNet b1.58 模型。**不提供 BitNet / Transformer 训练能力**；仓库内 `TrainingFramework/` 只是早期小型全连接二值网络（MNIST 等）的实验代码，不属于通用训练框架。
 
 - **`InferenceFramework/`** — C11 推理内核：二值内核 5 条路径（AVX2 > SSSE3 > POPCNT / i686 SSE2 / ARM NEON / 标量），外加三值（1.58-bit）内核与 BitNet 2B-4T 端到端 LLM 推理
 - **`TrainingFramework/`** — C11 早期实验代码：STE、BatchNorm、Adam / SGD，仅全连接二值小网络（合成集 / MNIST 实验，95.32%，导出模型 73 KB）；不属于通用训练能力，不支持 Transformer / 1.58-bit LLM 或卷积训练
@@ -158,7 +158,7 @@ BNNmiaoFrss 是一个面向 1-bit / 1.58-bit 神经网络的**纯 CPU 推理框�
 
 | 框架 | 权重格式 | decode tok/s（中位） | 相对自研 | 峰值内存 (MiB) | 问答 Q1–Q3 | PPL (ctx 128) |
 |---|---|---:|---:|---:|---|---:|
-| **BNNmiaoFrss（自研）** | base-3 + int4 lm_head + f16 KV | **26.92** | 1.00× | **661.8** | **3/3** | **7.1211**（冷块） |
+| **BNNmiaoFrs（自研）** | base-3 + int4 lm_head + f16 KV | **26.92** | 1.00× | **661.8** | **3/3** | **7.1211**（冷块） |
 | llama.cpp | TQ2_0 GGUF（846.78 MiB） | 18.58 | 0.69× | 1246.8 | 3/3 | 7.2406（连续） |
 | bitnet.cpp | i2_s GGUF（1.10 GiB） | 13.25 | 0.49× | 1523.8 | 3/3 | 11.3971（连续） |
 
@@ -263,7 +263,7 @@ cargo run --release -p bnn-cli --example ppl -- \
 ## 项目结构
 
 ```
-BNNmiaoFrss/                   本仓库
+BNNmiaoFrs/                   本仓库
 ├── README.md                 本文件（中 / 英）
 ├── BNNmiaoFrs/               自研框架代码
 │   ├── InferenceFramework/   C11 推理内核（二值 + 三值 + BitNet LLM）
@@ -300,7 +300,7 @@ Apache-2.0 OR MIT（见 `BNNmiaoFrs/Cargo.toml`）。
 
 ## What Is This
 
-BNNmiaoFrss is a **pure-CPU inference framework** for 1-bit / 1.58-bit neural networks: it loads and runs binary BNN and BitNet b1.58 models. **It does not provide BitNet / Transformer training**; the bundled `TrainingFramework/` is only early experimental code for small fully-connected binary networks (MNIST etc.), not a general training framework.
+BNNmiaoFrs is a **pure-CPU inference framework** for 1-bit / 1.58-bit neural networks: it loads and runs binary BNN and BitNet b1.58 models. **It does not provide BitNet / Transformer training**; the bundled `TrainingFramework/` is only early experimental code for small fully-connected binary networks (MNIST etc.), not a general training framework.
 
 - **`InferenceFramework/`** — C11 inference kernel: 5 binary kernel paths (AVX2 > SSSE3 > POPCNT / i686 SSE2 / ARM NEON / scalar), plus a ternary (1.58-bit) kernel and end-to-end BitNet 2B-4T LLM inference
 - **`TrainingFramework/`** — C11 early experimental code: STE, BatchNorm, Adam / SGD; small fully-connected binary networks only (synthetic sets / MNIST experiment, 95.32%, 73 KB exported model); not a general training capability; no Transformer / 1.58-bit LLM or conv training
@@ -425,21 +425,21 @@ Note: the sliding window changes the visible context, so outputs and PPL differ 
 
 The comparison covers **three other inference frameworks**: llama.cpp and bitnet.cpp (built locally for evaluation; not distributed in this repository) and dabnn (under `Deps/x86_64/dabnn`). Test machine: AMD Ryzen 5 PRO 5650U (6C/12T, AVX2/FMA/F16C, no AVX512, 14 GiB, Linux x86_64), 6 threads, same model BitNet b1.58-2B-4T (each framework uses its own quantised weight format).
 
-**① Same-model LLM comparison: llama.cpp / bitnet.cpp (vs BNNmiaoFrss)**
+**① Same-model LLM comparison: llama.cpp / bitnet.cpp (vs BNNmiaoFrs)**
 
-Speed (fair 5-round interleaved run on 2026-12-19, quality-aligned: default int4 for BNNmiaoFrss; 46-token prompt / 64 decode steps):
+Speed (fair 5-round interleaved run on 2026-12-19, quality-aligned: default int4 for BNNmiaoFrs; 46-token prompt / 64 decode steps):
 
-| Framework | Weight format | decode tok/s (median) | vs BNNmiaoFrss | Peak memory (MiB) | Q&A Q1–Q3 | PPL (ctx 128) |
+| Framework | Weight format | decode tok/s (median) | vs BNNmiaoFrs | Peak memory (MiB) | Q&A Q1–Q3 | PPL (ctx 128) |
 |---|---|---:|---:|---:|---|---:|
-| **BNNmiaoFrss (ours)** | base-3 + int4 lm_head + f16 KV | **26.92** | 1.00× | **661.8** | **3/3** | **7.1211** (cold blocks) |
+| **BNNmiaoFrs (ours)** | base-3 + int4 lm_head + f16 KV | **26.92** | 1.00× | **661.8** | **3/3** | **7.1211** (cold blocks) |
 | llama.cpp | TQ2_0 GGUF (846.78 MiB) | 18.58 | 0.69× | 1246.8 | 3/3 | 7.2406 (continuous) |
 | bitnet.cpp | i2_s GGUF (1.10 GiB) | 13.25 | 0.49× | 1523.8 | 3/3 | 11.3971 (continuous) |
 
-- **decode**: BNNmiaoFrss is **45% faster** than llama.cpp and **103% faster** than bitnet.cpp; speed mode `BNN_LM_MODE=2` (int2 lm_head, a quality trade-off) reaches **30.5–31.6 tok/s**.
-- **prefill** (46 tokens, measured the same day at `loadavg ≈ 3.1`): BNNmiaoFrss **118.6**, llama.cpp 116.1, bitnet.cpp 106.1 tok/s.
-- **peak memory** (same 48-token greedy generation, `rssmon` sampling `VmHWM`): BNNmiaoFrss uses only **53%** of llama.cpp's and **43%** of bitnet.cpp's.
-- **generation quality**: all three score **3/3** on greedy Q1–Q3; note the PPL protocols differ — BNNmiaoFrss resets per cold block (no cross-block context), while llama.cpp / bitnet.cpp run `llama-perplexity --chunks 1` with continuous context, so the values are not directly comparable.
-- Model file size: BNNmiaoFrss `.bnnllm` 1188.8 MiB is larger than llama.cpp's TQ2_0 (846.78 MiB), yet its runtime peak memory is the lowest.
+- **decode**: BNNmiaoFrs is **45% faster** than llama.cpp and **103% faster** than bitnet.cpp; speed mode `BNN_LM_MODE=2` (int2 lm_head, a quality trade-off) reaches **30.5–31.6 tok/s**.
+- **prefill** (46 tokens, measured the same day at `loadavg ≈ 3.1`): BNNmiaoFrs **118.6**, llama.cpp 116.1, bitnet.cpp 106.1 tok/s.
+- **peak memory** (same 48-token greedy generation, `rssmon` sampling `VmHWM`): BNNmiaoFrs uses only **53%** of llama.cpp's and **43%** of bitnet.cpp's.
+- **generation quality**: all three score **3/3** on greedy Q1–Q3; note the PPL protocols differ — BNNmiaoFrs resets per cold block (no cross-block context), while llama.cpp / bitnet.cpp run `llama-perplexity --chunks 1` with continuous context, so the values are not directly comparable.
+- Model file size: BNNmiaoFrs `.bnnllm` 1188.8 MiB is larger than llama.cpp's TQ2_0 (846.78 MiB), yet its runtime peak memory is the lowest.
 
 **② Binary CNN framework comparison: dabnn**
 
@@ -536,7 +536,7 @@ cargo run --release -p bnn-cli --example ppl -- \
 ## Repository Layout
 
 ```
-BNNmiaoFrss/                   this repository
+BNNmiaoFrs/                   this repository
 ├── README.md                 this file (CN / EN)
 ├── BNNmiaoFrs/               first-party framework code
 │   ├── InferenceFramework/   C11 inference kernel (binary + ternary + BitNet LLM)
